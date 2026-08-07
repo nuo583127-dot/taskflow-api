@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow - 任务工作台</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<section id="authView" class="auth-shell">
+    <div class="auth-intro">
+        <div class="brand-lockup">
+            <span class="brand-mark">TF</span>
+            <span>TaskFlow</span>
+        </div>
+        <p class="eyebrow">PERSONAL WORKSPACE</p>
+        <h1>把每件事，推进到下一步。</h1>
+        <p class="intro-copy">一个轻量、清晰、真正能用起来的任务工作台。登录后，你的任务只属于你。</p>
+        <div class="intro-points">
+            <span>✓ 快速记录</span>
+            <span>✓ 清晰跟进</span>
+            <span>✓ 稳妥保存</span>
+        </div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-heading">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h2 id="authTitle">登录 TaskFlow</h2>
+            <p id="authSubtitle">继续管理你的任务。</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+            <button class="tab-button active" type="button" data-auth-mode="login">登录</button>
+            <button class="tab-button" type="button" data-auth-mode="register">注册</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <label>
+                用户名
+                <input name="username" autocomplete="username" placeholder="输入用户名" required>
+            </label>
+            <label>
+                密码
+                <input name="password" type="password" autocomplete="current-password" placeholder="输入密码" required>
+            </label>
+            <button class="primary-button full-width" type="submit">进入工作台</button>
+            <p class="demo-hint">演示账号：<strong>demo</strong> / <strong>demo123</strong></p>
+        </form>
+
+        <form id="registerForm" class="auth-form" hidden>
+            <label>
+                用户名
+                <input name="username" autocomplete="username" placeholder="至少 3 个字符" required>
+            </label>
+            <label>
+                昵称
+                <input name="displayName" autocomplete="name" placeholder="你希望被怎样称呼" required>
+            </label>
+            <label>
+                密码
+                <input name="password" type="password" autocomplete="new-password" placeholder="至少 6 个字符" required>
+            </label>
+            <button class="primary-button full-width" type="submit">创建账号</button>
+        </form>
+    </div>
+</section>
+
+<section id="appView" class="app-shell" hidden>
+    <header class="topbar">
+        <div class="brand-lockup">
+            <span class="brand-mark">TF</span>
+            <span>TaskFlow</span>
+        </div>
+        <div class="topbar-user">
+            <div class="avatar" id="userAvatar">T</div>
+            <div class="user-copy">
+                <strong id="userName">用户</strong>
+                <span id="userHandle">@user</span>
+            </div>
+            <button id="logoutButton" class="text-button" type="button">退出</button>
+        </div>
+    </header>
+
+    <main class="app-content">
+        <section class="welcome-row">
+            <div>
+                <p class="eyebrow">TODAY'S FOCUS</p>
+                <h2 id="welcomeTitle">今天也向前一点。</h2>
+                <p class="section-copy">把注意力放在真正重要的下一步。</p>
+            </div>
+            <button id="createTaskButton" class="primary-button" type="button">＋ 新建任务</button>
+        </section>
+
+        <section class="stats-grid" aria-label="任务概览">
+            <article class="stat-card stat-card-accent">
+                <span>当前任务</span>
+                <strong id="totalCount">0</strong>
+                <small>全部任务</small>
+            </article>
+            <article class="stat-card">
+                <span>进行中</span>
+                <strong id="progressCount">0</strong>
+                <small>正在推进</small>
+            </article>
+            <article class="stat-card">
+                <span>待开始</span>
+                <strong id="todoCount">0</strong>
+                <small>等待启动</small>
+            </article>
+            <article class="stat-card">
+                <span>已完成</span>
+                <strong id="doneCount">0</strong>
+                <small>保持节奏</small>
+            </article>
+        </section>
+
+        <section class="toolbar">
+            <div class="toolbar-title">
+                <span class="eyebrow">TASKS</span>
+                <h2>我的任务</h2>
+            </div>
+            <form id="filterForm" class="filter-form">
+                <input id="keywordFilter" name="keyword" placeholder="搜索任务">
+                <select id="statusFilter" name="status">
+                    <option value="">所有状态</option>
+                    <option value="TODO">待开始</option>
+                    <option value="IN_PROGRESS">进行中</option>
+                    <option value="DONE">已完成</option>
+                </select>
+                <select id="priorityFilter" name="priority">
+                    <option value="">所有优先级</option>
+                    <option value="HIGH">高优先级</option>
+                    <option value="MEDIUM">中优先级</option>
+                    <option value="LOW">低优先级</option>
+                </select>
+                <button class="secondary-button" type="submit">筛选</button>
+            </form>
+        </section>
+
+        <section class="workspace-grid">
+            <div class="task-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>任务列表</h3>
+                        <p id="taskCountLabel">0 项任务</p>
+                    </div>
+                    <button id="refreshButton" class="icon-button" type="button" title="刷新任务列表" aria-label="刷新任务列表">↻</button>
+                </div>
+                <div id="taskList" class="task-list"></div>
+                <div id="emptyState" class="empty-state" hidden>
+                    <div class="empty-mark">○</div>
+                    <h3>这里还没有任务</h3>
+                    <p>创建一件小事，给今天一个落点。</p>
+                    <button id="emptyCreateButton" class="secondary-button" type="button">创建第一项</button>
+                </div>
+            </div>
+
+            <aside class="editor-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">EDITOR</span>
+                        <h3 id="editorTitle">新建任务</h3>
+                    </div>
+                    <button id="closeEditorButton" class="icon-button" type="button" title="清空编辑器" aria-label="清空编辑器">×</button>
+                </div>
+                <form id="taskForm" class="task-form">
+                    <input id="taskId" type="hidden">
+                    <label>
+                        标题
+                        <input id="taskTitle" name="title" maxlength="120" placeholder="例如：完成登录接口" required>
+                    </label>
+                    <label>
+                        描述
+                        <textarea id="taskDescription" name="description" maxlength="500" rows="5" placeholder="写下你希望完成的结果"></textarea>
+                    </label>
+                    <div class="form-row">
+                        <label>
+                            状态
+                            <select id="taskStatus" name="status">
+                                <option value="TODO">待开始</option>
+                                <option value="IN_PROGRESS">进行中</option>
+                                <option value="DONE">已完成</option>
+                            </select>
+                        </label>
+                        <label>
+                            优先级
+                            <select id="taskPriority" name="priority">
+                                <option value="HIGH">高</option>
+                                <option value="MEDIUM" selected>中</option>
+                                <option value="LOW">低</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        截止日期
+                        <input id="taskDueDate" name="dueDate" type="date">
+                    </label>
+                    <div class="form-actions">
+                        <button id="cancelEditButton" class="secondary-button" type="button">取消</button>
+                        <button class="primary-button" type="submit">保存任务</button>
+                    </div>
+                </form>
+            </aside>
+        </section>
+    </main>
+</section>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

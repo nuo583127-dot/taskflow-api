@@ -1,0 +1,86 @@
+### 注册
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "displayName": "Alice",
+  "password": "password123"
+}
+
+### 登录
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "demo123"
+}
+
+> 登录后把响应里的 token 填入下面的请求头
+@token = replace-with-jwt-token
+
+### 查询当前用户
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer {{token}}
+
+### 查询任务列表
+GET http://localhost:8080/api/tasks?page=0&size=10
+Authorization: Bearer {{token}}
+
+### 按关键字和状态筛选
+GET http://localhost:8080/api/tasks?keyword=Spring&status=TODO&page=0&size=10
+Authorization: Bearer {{token}}
+
+### 创建任务
+POST http://localhost:8080/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "学习 Spring Boot",
+  "description": "完成 CRUD、分页查询和统一异常处理",
+  "status": "TODO",
+  "priority": "HIGH",
+  "dueDate": "2026-08-31"
+}
+
+### 查询单个任务
+GET http://localhost:8080/api/tasks/1
+Authorization: Bearer {{token}}
+
+### 修改任务
+PUT http://localhost:8080/api/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "学习 Spring Boot 和 JPA",
+  "description": "理解 Controller、Service、Repository 分层",
+  "status": "IN_PROGRESS",
+  "priority": "HIGH",
+  "dueDate": "2026-09-05"
+}
+
+### 修改任务状态
+PATCH http://localhost:8080/api/tasks/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "DONE"
+}
+
+### 删除任务
+DELETE http://localhost:8080/api/tasks/1
+Authorization: Bearer {{token}}
+
+### 参数校验失败示例
+POST http://localhost:8080/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "这个请求会返回 400"
+}

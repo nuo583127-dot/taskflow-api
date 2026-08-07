@@ -1,0 +1,18 @@
+# Build output
+target/
+
+# Runtime logs and local data
+*.log
+*.db
+*.mv.db
+*.trace.db
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Local secrets and environment overrides
+.env
+.env.*
+application-local.yml
